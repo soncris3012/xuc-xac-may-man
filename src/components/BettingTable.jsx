@@ -126,12 +126,14 @@ export default function BettingTable({
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
-          <div
+          <button
+            type="button"
+            onClick={onOpenRules}
             title="Kéo bát để nặn 360°"
-            className="w-9 h-9 rounded-full bg-gradient-to-b from-[#3b2a14] to-[#1a1107] border-2 border-[#d4af37] text-[#fce08b] flex items-center justify-center shadow-lg"
+            className="w-9 h-9 rounded-full bg-gradient-to-b from-[#3b2a14] to-[#1a1107] border-2 border-[#d4af37] text-[#fce08b] flex items-center justify-center shadow-lg hover:scale-110 transition"
           >
             <Hand className="w-4 h-4" />
-          </div>
+          </button>
         </div>
 
         {/* Outer Metallic Gold Stadium Border */}
@@ -144,7 +146,7 @@ export default function BettingTable({
           {/* Inner Dark Bevel */}
           <div className="rounded-[40px] md:rounded-full p-[3px] bg-[#1a0d07] relative overflow-hidden">
             {/* Split Green (TÀI) & Red (XỈU) Felt Container */}
-            <div className="grid grid-cols-1 md:grid-cols-12 items-center relative rounded-[38px] md:rounded-full overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-12 items-stretch relative rounded-[38px] md:rounded-full overflow-hidden pb-9 md:pb-10">
               {/* LEFT HALF: EMERALD GREEN TÀI */}
               <div
                 className={`md:col-span-4 py-6 px-5 sm:px-8 flex flex-col items-center justify-center text-center relative transition-all min-h-[250px] ${
@@ -155,28 +157,26 @@ export default function BettingTable({
                 }}
               >
                 {/* Players count */}
-                <div className="flex items-center gap-1.5 text-xs font-black text-[#d4f7b8] mb-1 drop-shadow">
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#d4f7b8] mb-2.5 drop-shadow">
                   <span>{taiRoom.count}</span>
                   <Users className="w-3.5 h-3.5 text-[#fce08b]" />
                 </div>
 
                 {/* Giant TÀI Title */}
                 <h2
-                  className="text-5xl sm:text-6xl font-black tracking-wider select-none"
+                  className="text-5xl sm:text-6xl font-black tracking-wider leading-none select-none text-[#fce08b]"
                   style={{
-                    color: '#0e280b',
-                    textShadow: '0 2px 0 rgba(255,255,255,0.22), 0 -1px 2px rgba(0,0,0,0.6)',
-                    WebkitTextStroke: '1px rgba(252,224,139,0.28)',
+                    textShadow: '0 3px 6px rgba(0,0,0,0.75), 0 0 18px rgba(252,224,139,0.25)',
                   }}
                 >
                   TÀI
                 </h2>
-                <span className="text-[11px] font-bold text-emerald-200/80 tracking-widest mt-0.5">
+                <span className="text-[11px] font-bold text-emerald-200/85 tracking-widest mt-1.5">
                   11 – 17 (1:1)
                 </span>
 
                 {/* Total Room Bet */}
-                <div className="mt-2.5 text-lg sm:text-xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] tracking-wide">
+                <div className="mt-2 text-lg sm:text-xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] tracking-wide">
                   {taiRoom.total.toLocaleString('vi-VN')}
                 </div>
 
@@ -222,26 +222,26 @@ export default function BettingTable({
                 }}
               >
                 {/* Players count */}
-                <div className="flex items-center gap-1.5 text-xs font-black text-amber-200 mb-1 drop-shadow">
+                <div className="flex items-center gap-1.5 text-xs font-black text-amber-200 mb-2.5 drop-shadow">
                   <Users className="w-3.5 h-3.5 text-[#fce08b]" />
                   <span>{xiuRoom.count}</span>
                 </div>
 
                 {/* Giant XỈU Title */}
                 <h2
-                  className="text-5xl sm:text-6xl font-black tracking-wider text-white select-none"
+                  className="text-5xl sm:text-6xl font-black tracking-wider leading-none text-white select-none"
                   style={{
                     textShadow: '0 3px 6px rgba(0,0,0,0.75)',
                   }}
                 >
                   XỈU
                 </h2>
-                <span className="text-[11px] font-bold text-rose-200/80 tracking-widest mt-0.5">
+                <span className="text-[11px] font-bold text-rose-200/85 tracking-widest mt-1.5">
                   4 – 10 (1:1)
                 </span>
 
                 {/* Total Room Bet */}
-                <div className="mt-2.5 text-lg sm:text-xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] tracking-wide">
+                <div className="mt-2 text-lg sm:text-xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] tracking-wide">
                   {xiuRoom.total.toLocaleString('vi-VN')}
                 </div>
 
@@ -265,29 +265,29 @@ export default function BettingTable({
                   </button>
                 </div>
               </div>
-            </div>
 
-            {/* Bottom Bead Road Strip tucked inside the bottom edge of the oval */}
-            <div className="bg-[#0e0806]/95 border-t border-[#d4af37]/40 px-4 py-1.5 flex items-center justify-center gap-1.5 overflow-x-auto">
-              {recentBeads.length === 0 ? (
-                <span className="text-[10px] text-stone-500">Chưa có lịch sử cầu</span>
-              ) : (
-                [...recentBeads].reverse().map((r, idx) => {
-                  const sum = r.total_score || r.dice_1 + r.dice_2 + r.dice_3;
-                  const isTai = sum >= 11;
-                  return (
-                    <span
-                      key={r.id || idx}
-                      title={`${r.dice_1}-${r.dice_2}-${r.dice_3} = ${sum} (${isTai ? 'TÀI' : 'XỈU'})`}
-                      className={`w-4 h-4 sm:w-4.5 sm:h-4.5 flex-shrink-0 rounded-full border shadow-sm transition-transform hover:scale-125 ${
-                        isTai
-                          ? 'bg-gradient-to-b from-stone-700 to-stone-950 border-stone-500/80'
-                          : 'bg-gradient-to-b from-white to-stone-300 border-stone-400'
-                      }`}
-                    />
-                  );
-                })
-              )}
+              {/* Floating Bottom Bead Road Pill tucked inside the bottom edge of the oval */}
+              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 max-w-[88%] bg-black/85 border border-[#d4af37]/60 rounded-full px-3.5 py-1.5 flex items-center justify-center gap-1.5 overflow-x-auto shadow-xl">
+                {recentBeads.length === 0 ? (
+                  <span className="text-[10px] text-stone-500">Chưa có lịch sử cầu</span>
+                ) : (
+                  [...recentBeads].reverse().map((r, idx) => {
+                    const sum = r.total_score || r.dice_1 + r.dice_2 + r.dice_3;
+                    const isTai = sum >= 11;
+                    return (
+                      <span
+                        key={r.id || idx}
+                        title={`${r.dice_1}-${r.dice_2}-${r.dice_3} = ${sum} (${isTai ? 'TÀI' : 'XỈU'})`}
+                        className={`w-4 h-4 flex-shrink-0 rounded-full border shadow-sm transition-transform hover:scale-125 ${
+                          isTai
+                            ? 'bg-gradient-to-b from-stone-700 to-stone-950 border-stone-500/80'
+                            : 'bg-gradient-to-b from-white to-stone-300 border-stone-400'
+                        }`}
+                      />
+                    );
+                  })
+                )}
+              </div>
             </div>
           </div>
         </div>
