@@ -591,7 +591,7 @@ export default function App() {
           </div>
         )}
 
-        {/* MAIN 3-COLUMN ROYAL SICBO TABLE (TÀI | BÁT | XỈU) */}
+        {/* MAIN STADIUM TÀI XỈU TABLE (GREEN TÀI | CENTER BOWL | RED XỈU) */}
         <BettingTable
           currentBets={currentBets}
           onPlaceBet={handlePlaceBet}
@@ -599,6 +599,19 @@ export default function App() {
           disabled={isRolling || (!isRevealed && gameMode === 'manual')}
           liveBets={liveBets}
           centerContent={centerStage}
+          history={history}
+          onOpenRules={() =>
+            setRoundNotification({
+              type: 'info',
+              text: 'Luật chơi: XỈU (4-10) • TÀI (11-17) trả 1:1 • BÃO (3 mặt giống nhau) trả 1:30!',
+            })
+          }
+          onScrollToPlayers={() =>
+            document.getElementById('live-players-section')?.scrollIntoView({ behavior: 'smooth' })
+          }
+          onScrollToHistory={() =>
+            document.getElementById('history-board-section')?.scrollIntoView({ behavior: 'smooth' })
+          }
         />
 
         {/* CASINO CHIP BAR & ALL-IN / x2 / HỦY */}
@@ -612,41 +625,9 @@ export default function App() {
           hasActiveBets={totalBetAmount > 0}
         />
 
-        {/* COMPACT BEAD ROAD STRIP (matches horizontal dotted strip below chips in photo) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#150a09]/95 border border-[#b8923a]/25 px-4 py-2 rounded-2xl">
-          <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 max-w-full">
-            {recentBeads.length === 0 ? (
-              <span className="text-[11px] text-stone-500">Chưa có lịch sử cầu</span>
-            ) : (
-              [...recentBeads].reverse().map((r, idx) => {
-                const sum = r.total_score || r.dice_1 + r.dice_2 + r.dice_3;
-                const isTai = sum >= 11;
-                return (
-                  <span
-                    key={r.id || idx}
-                    title={`${r.dice_1}-${r.dice_2}-${r.dice_3} = ${sum} (${isTai ? 'TÀI' : 'XỈU'})`}
-                    className={`w-5 h-5 flex-shrink-0 rounded-full flex items-center justify-center text-[9px] font-black border ${
-                      isTai
-                        ? 'bg-gradient-to-tr from-rose-700 to-rose-500 text-white border-rose-300/60'
-                        : 'bg-stone-800 text-stone-200 border-stone-500/60'
-                    }`}
-                  >
-                    {isTai ? 'T' : 'X'}
-                  </span>
-                );
-              })
-            )}
-          </div>
-
-          <div className="flex items-center gap-3 text-[11px] font-bold ml-auto">
-            <span className="text-[#f5d061]">Tài: {taiBeadCount}</span>
-            <span className="text-stone-300">Xỉu: {xiuBeadCount}</span>
-          </div>
-        </div>
-
         {/* BOTTOM 2-COLUMN REALTIME & SOI CẦU DASHBOARD */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start pt-1">
-          <section className="lg:col-span-6">
+          <section id="live-players-section" className="lg:col-span-6">
             <LivePlayers
               liveBets={liveBets}
               onlineUsers={onlineUsers}
@@ -655,7 +636,7 @@ export default function App() {
             />
           </section>
 
-          <section className="lg:col-span-6">
+          <section id="history-board-section" className="lg:col-span-6">
             <HistoryBoard history={history} />
           </section>
         </div>
